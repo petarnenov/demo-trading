@@ -9,6 +9,8 @@ node_modules/
 
 apps/server/data/*.db
 apps/server/data/*.db-*
+apps/server/**/data/*.db
+apps/server/**/data/*.db-*
 
 reports/
 
