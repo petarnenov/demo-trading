@@ -10,8 +10,10 @@
 		"server": "npm run dev -w apps/server",
 		"seed": "npm run seed -w apps/server",
 		"test": "npm run test -ws",
-		"postman:run": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json",
-		"postman:run:report": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman/TradeArena-report.html"
+		"postman:run": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --folder 'Main Flow'",
+		"postman:run:report": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --folder 'Main Flow' -r cli,htmlextra --reporter-htmlextra-export reports/newman/TradeArena-report.html",
+		"postman:api-tests": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --folder 'API Tests'",
+		"postman:api-tests:report": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --folder 'API Tests' -r cli,htmlextra --reporter-htmlextra-export reports/newman/TradeArena-api-tests-report.html"
 	},
 	"devDependencies": {
 		"newman": "^6.2.2",

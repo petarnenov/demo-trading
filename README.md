@@ -195,13 +195,15 @@ Environment: `postman/TradeArena.postman_environment.json`
   - `npm run seed`
   - `npm run server`
 3. В нов terminal пусни колекцията:
-  - `npm run postman:run`
+  - `npm run postman:run` (само основния flow)
+  - `npm run postman:api-tests` (само API тестове вкл. rate limit)
 4. За HTML отчет:
   - `npm run postman:run:report`
-  - Отчетът се записва в `reports/newman/TradeArena-report.html`
+  - `npm run postman:api-tests:report`
+  - Отчетите се записват в `reports/newman/`
 
 Пример с override на `baseUrl`:
-- `npx newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --env-var baseUrl=http://localhost:4000`
+- `npx newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json --env-var baseUrl=http://localhost:4000 --folder 'Main Flow'`
 
 Забележка: `Auth - Login` автоматично записва JWT в `token` (collection/environment variable), така че следващите заявки работят без ръчно copy/paste.
 
