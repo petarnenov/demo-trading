@@ -1,0 +1,20 @@
+{
+	"name": "demo-trading",
+	"private": true,
+	"workspaces": [
+		"apps/server",
+		"apps/web"
+	],
+	"scripts": {
+		"dev": "npm run dev -w apps/web",
+		"server": "npm run dev -w apps/server",
+		"seed": "npm run seed -w apps/server",
+		"test": "npm run test -ws",
+		"postman:run": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json",
+		"postman:run:report": "newman run postman/TradeArena.postman_collection.json -e postman/TradeArena.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/newman/TradeArena-report.html"
+	},
+	"devDependencies": {
+		"newman": "^6.2.2",
+		"newman-reporter-htmlextra": "^1.23.1"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"name": "@tradearena/server",
+	"version": "1.0.0",
+	"type": "module",
+	"main": "src/index.js",
+	"scripts": {
+		"dev": "node --watch src/index.js",
+		"start": "node src/index.js",
+		"seed": "node src/seed.js",
+		"test": "NODE_ENV=test node --experimental-vm-modules ../../node_modules/jest/bin/jest.js"
+	},
+	"dependencies": {
+		"better-sqlite3": "^11.7.0",
+		"cors": "^2.8.5",
+		"dotenv": "^16.4.7",
+		"express": "^4.21.2",
+		"jsonwebtoken": "^9.0.2",
+		"ws": "^8.18.0"
+	},
+	"devDependencies": {
+		"jest": "^29.7.0",
+		"supertest": "^7.0.0"
+	}
+}
