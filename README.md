@@ -149,14 +149,16 @@ Seed data:
 
 ## 7) Локално стартиране
 
-1. Install:
-   - `npm install`
-2. Seed DB:
-   - `npm run seed`
-3. Start backend:
-   - `npm run server`
-4. Start frontend:
-   - `npm run dev`
+1. Install: `npm install`
+2. Seed DB: `npm run seed`
+3. Start backend + frontend паралелно (от root): `npm run dev`
+
+Забележка: `npm run dev` автоматично чисти заети dev портове (`4000`, `5173`, `5174`) преди старт.
+При нужда можеш ръчно: `npm run clean:ports`
+
+По избор (само един service):
+- само backend: `npm run dev:server`
+- само frontend: `npm run dev:web`
 
 Server env vars (`apps/server/.env`):
 - `PORT` (default `4000`)
