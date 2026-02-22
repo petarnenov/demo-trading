@@ -25,14 +25,14 @@
 | API-006 | Access `/api/me` without token | GET `/api/me` no header | `401` AUTH_REQUIRED |
 | API-007 | Market snapshot auth required | GET `/api/market/snapshot` without token | `401` |
 | API-008 | Market snapshot success | GET `/api/market/snapshot` with token | `200`, BTC/ETH present |
-| API-009 | Create match | POST `/api/matches` | `201`, status `LOBBY` |
-| API-010 | Start match from LOBBY | POST `/api/matches/:id/start` | `200`, status `ACTIVE` |
-| API-011 | Start match twice | Call `/start` again | `409` state error |
-| API-012 | End match from ACTIVE | POST `/api/matches/:id/end` | `200`, status `ENDED`, pnl set |
-| API-013 | End match from LOBBY | End before start | `409` state error |
-| API-014 | Place MARKET order valid | POST `/api/orders` type MARKET in ACTIVE match | `201`, status `FILLED` |
+| API-009 | Create trading session | POST `/api/matches` | `201`, status `LOBBY` |
+| API-010 | Start trading session from LOBBY | POST `/api/matches/:id/start` | `200`, status `ACTIVE` |
+| API-011 | Start trading session twice | Call `/start` again | `409` state error |
+| API-012 | End trading session from ACTIVE | POST `/api/matches/:id/end` | `200`, status `ENDED`, pnl set |
+| API-013 | End trading session from LOBBY | End before start | `409` state error |
+| API-014 | Place MARKET order valid | POST `/api/orders` type MARKET in ACTIVE trading session | `201`, status `FILLED` |
 | API-015 | Place LIMIT order valid | POST `/api/orders` type LIMIT with price | `201`, status `OPEN` |
-| API-016 | Place order inactive match | Place order in LOBBY/ENDED match | `409` |
+| API-016 | Place order inactive trading session | Place order in LOBBY/ENDED trading session | `409` |
 | API-017 | Order quantity below min | quantity `0.0009` | `422` validation |
 | API-018 | Order quantity above max | quantity `100.1` | `422` validation |
 | API-019 | LIMIT order missing price | type LIMIT without price | `422` validation |
@@ -74,9 +74,9 @@
 |---|---|---|---|
 | UI-001 | Login flow | Login with alice | Dashboard rendered |
 | UI-002 | Register flow | Register new user | Logged in automatically |
-| UI-003 | Create match button | Click Create Match | State badge `LOBBY` |
-| UI-004 | Start match transition | Click Start Match | State badge `ACTIVE` |
-| UI-005 | End match transition | Click End Match | State badge `ENDED`, PnL fixed |
+| UI-003 | Create trading session button | Click Create Trading Session | State badge `LOBBY` |
+| UI-004 | Start trading session transition | Click Start Trading Session | State badge `ACTIVE` |
+| UI-005 | End trading session transition | Click End Trading Session | State badge `ENDED`, PnL fixed |
 | UI-006 | Place MARKET order in ACTIVE | Fill form and submit | new order appears as FILLED |
 | UI-007 | Place LIMIT order in ACTIVE | Set type LIMIT + price | new order appears as OPEN |
 | UI-008 | Cancel OPEN order | Click Cancel button | status becomes CANCELLED |

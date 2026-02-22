@@ -266,11 +266,11 @@ function App() {
 			{error ? <div className="card">Error: {error}</div> : null}
 
 			<div className="card">
-				<h3>Match Lobby</h3>
+				<h3>Trading Session Lobby</h3>
 				<div className="row">
-					<button onClick={createMatch}>Create Match</button>
-					<button disabled={!match || match.status !== 'LOBBY'} onClick={startMatch}>Start Match</button>
-					<button disabled={!match || match.status !== 'ACTIVE'} onClick={endMatch}>End Match</button>
+					<button onClick={createMatch}>Create Trading Session</button>
+					<button disabled={!match || match.status !== 'LOBBY'} onClick={startMatch}>Start Trading Session</button>
+					<button disabled={!match || match.status !== 'ACTIVE'} onClick={endMatch}>End Trading Session</button>
 					<span className="badge">State: {match?.status || 'NONE'}</span>
 					<span className="badge">PnL: {match?.status === 'ACTIVE' ? pnlLive : match?.pnl || 0}</span>
 				</div>

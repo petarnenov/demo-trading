@@ -1,6 +1,6 @@
 # TradeArena (QA Demo Project)
 
-TradeArena е demo платформа за QA практика в Trading/Gaming домейн с real-time пазарен feed, мачове, ордери, PnL, achievements и leaderboard.
+TradeArena е demo платформа за QA практика в Trading/Gaming домейн с real-time пазарен feed, trading sessions, ордери, PnL, achievements и leaderboard.
 
 ## 1) Архитектура (монорепо)
 
@@ -10,14 +10,14 @@ TradeArena е demo платформа за QA практика в Trading/Gaming
 - Real-time: WebSocket endpoint `/ws`
 - Auth: JWT Bearer token
 
-## 2) Match lifecycle (state machine)
+## 2) Trading Session lifecycle (state machine)
 
 Text diagram:
 
 `LOBBY -> ACTIVE -> ENDED`
 
 Rules:
-- `POST /api/matches` създава match в `LOBBY`
+- `POST /api/matches` създава trading session в `LOBBY`
 - `POST /api/matches/:id/start` е валиден само от `LOBBY`
 - `POST /api/matches/:id/end` е валиден само от `ACTIVE`
 - Order placement е позволен само в `ACTIVE`
@@ -77,7 +77,7 @@ Reconnection strategy (клиент):
 - `GET /api/market/snapshot`
 - `GET /api/market/symbols`
 
-### Match
+### Trading Session (Match API)
 - `POST /api/matches`
 - `POST /api/matches/:id/start`
 - `POST /api/matches/:id/end`
@@ -123,7 +123,7 @@ Core tables:
 Seed data:
 - 5 users (`alice`, `bob`, `charlie`, `diana`, `eve`)
 - symbols: `BTC`, `ETH`
-- sample finished matches + orders
+- sample finished trading sessions + orders
 - leaderboard + achievement unlocks
 
 ## 6) QA traps (умишлени дефекти/рискове)
@@ -135,7 +135,7 @@ Seed data:
 5. Client dedupe set се trim-ва и при много дълга сесия може да позволи повторение.
 6. `GET /orders` не валидира enum стойността на `status` достатъчно строго.
 7. При много чести reconnect-и може да има race между close/reopen.
-8. UI няма hard refresh на leaderboard в реално време (refresh е при end match).
+8. UI няма hard refresh на leaderboard в реално време (refresh е при end trading session).
 9. Client latency е one-shot при open, не е периодичен average.
 10. Ако `crypto.randomUUID` липсва в стар браузър, place order ще fail-не.
 11. Safari viewport може да има scroll overlap в по-малки височини.
@@ -173,7 +173,7 @@ Server env vars (`apps/server/.env`):
   - `npm run test -w apps/web`
 
 Покритие (минимум):
-- API: login, create/start match, place/cancel order, leaderboard pagination
+- API: login, create/start trading session, place/cancel order, leaderboard pagination
 - UI: login -> dashboard flow
 
 ## 9) Postman collection
@@ -184,7 +184,7 @@ Environment: `postman/TradeArena.postman_environment.json`
 Съдържа:
 - Auth requests
 - Market snapshot
-- Match create/start/end
+- Trading session create/start/end
 - Order create/list/cancel
 - Leaderboard
 - Achievements list/claim

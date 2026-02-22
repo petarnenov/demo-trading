@@ -3,7 +3,7 @@
 ## 1) Summary
 - **Bug ID:** `BUG-XXX`
 - **Title:** кратко и конкретно
-- **Module:** Auth / Match / Orders / WS / Leaderboard / Achievements / UI
+- **Module:** Auth / Trading Session / Orders / WS / Leaderboard / Achievements / UI
 - **Type:** Functional / UI / API / WebSocket / Performance / Compatibility
 - **Severity:** Blocker / Critical / Major / Minor / Trivial
 - **Priority:** P0 / P1 / P2 / P3
@@ -84,7 +84,7 @@
 
 **Preconditions**
 1. User logged in as `alice`.
-2. Match in `ACTIVE` state.
+2. Trading session in `ACTIVE` state.
 3. DevTools Network set to `Slow 3G`.
 
 **Steps**

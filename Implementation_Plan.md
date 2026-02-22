@@ -8,13 +8,13 @@ Demo Project Spec за QA практика (Trading/Gaming)
 
 Реално време: live price feed през WebSocket
 
-Gameplay: потребителят прави действия “Buy/Sell” в рамките на “match” (напр. 3 минути)
+Gameplay: потребителят прави действия “Buy/Sell” в рамките на “trading session” (напр. 3 минути)
 
 Сървърът симулира пазарни цени и изчислява PnL
 
 Има leaderboard и achievements
 
-Има REST API за login, профил, мачове, ордери, история и leaderboard
+Има REST API за login, профил, trading sessions, ордери, история и leaderboard
 
 Данните се пазят в SQLite
 
@@ -56,7 +56,7 @@ Login/Register
 
 Dashboard с live price widget (реално време)
 
-“Match Lobby” → Start match → Active match → End match (state machine)
+“Trading Session Lobby” → Start trading session → Active trading session → End trading session (state machine)
 
 Place order (market/limit + optional stop-loss)
 
@@ -134,7 +134,7 @@ GET /api/market/snapshot
 
 GET /api/market/symbols
 
-Match
+Trading Session (Match API)
 
 POST /api/matches
 
@@ -244,7 +244,7 @@ Postman collection (описание какво съдържа)
 
 Опиши какви тестове да има:
 
-API tests: login, create match, place order, cancel order, leaderboard pagination
+API tests: login, create trading session, place order, cancel order, leaderboard pagination
 
 Unit tests за валидатори (quantity/price граници)
 
@@ -272,6 +272,6 @@ Compatibility matrix (Chrome/Firefox/Safari + mobile breakpoints)
 
 Дай конкретни JSON примери за WS frames и REST responses
 
-Включи state diagram описание (текстово) за match lifecycle
+Включи state diagram описание (текстово) за trading session lifecycle
 
 Всичко да е описано така, че dev да може да го имплементира 1:1 без да гадае.
